@@ -84,6 +84,19 @@ summary{cursor:pointer;font-weight:600}
 .say{display:flex;gap:6px;grid-row:span 2}
 .say button,.btn{font:600 14px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--c);color:var(--ink);background:var(--bg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:40px}
 .say button:hover,.btn:hover{background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+.rd{margin:10px 0 6px}
+.rdbar{grid-row:auto;margin-bottom:10px}
+.rdp{font:500 clamp(20px,2.4vw,23px)/1.85 Figtree,system-ui,sans-serif;text-align:left;background:var(--soft);border-inline-start:6px solid var(--red);border-radius:10px;padding:16px 20px;margin:0}
+.rdp span{cursor:pointer;border-radius:5px;transition:background .2s}
+.rdp span:hover,.rdp span.on{background:color-mix(in srgb,var(--red) 18%,transparent)}
+.rdh{font-size:15px;color:var(--mute);margin:8px 0 4px}
+.rdar{line-height:1.9;margin:8px 0 0}
+.rds{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rds .en{font-size:19px;font-weight:500;text-align:left}
+.rds .ar,.rds .rdn{grid-column:2;font-size:15px}
+.rds .ar{color:var(--mute)}
+.rds .rdn{background:color-mix(in srgb,var(--amber) 12%,var(--bg));border-radius:8px;padding:6px 10px}
+.rds .rdn b.en{font-size:15px;font-weight:700}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
 .term b{font:700 22px Figtree,sans-serif;display:block}
 .term .en{font-size:16px;display:block;text-align:left;color:var(--mute);margin-top:6px}

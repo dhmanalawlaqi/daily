@@ -108,7 +108,7 @@
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: كيف يقيس السنسور؟</h2>
   <p>أمس قلنا وش فايدة القطعة. اليوم نزيد عليها <b>كيف تشتغل</b>: بعد <b>by</b> يجي فعل وآخره <b>ing</b>. اضغط <b>استمع</b> ثم ردّد الجملة بصوت عالي <b>3 مرات</b>.</p>
   <div class="pat">This sensor measures <u>___</u> by <u>___ing</u> ___.</div>
@@ -124,6 +124,9 @@
     <div class="box term"><b class="en">Acceleration</b>التسارع: معدل تغيّر السرعة مع الزمن.<span class="en">Unit: metres per second squared (m/s²)</span><span class="en">The car accelerates at 2 metres per second squared.</span></div>
   </div>
 
+  <h3>📖 نص للقراءة: قانون نيوتن والسنسور</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: كيف تطلب في المطعم</h2>
   <p>لا تقول <span class="en">"I want"</span> لأنها تطلع جافة. القالب المؤدب والطبيعي هو <b>I'd like</b> (اختصار <span class="en">I would like</span>)، وتنطقها بسرعة: "آيد لايك".</p>
   <div class="pat">I'd like <u>___</u>, please.</div>
@@ -136,6 +139,9 @@
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: عشاء في المطعم</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -550,9 +556,13 @@ Daily.drillList('#drill2',[
  ['أبغى طاولة جنب الشباك لو سمحت.',"I'd like a table by the window, please."]
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["Newton's second law tells us how force, mass and acceleration are connected.", "قانون نيوتن الثاني يخبرنا كيف ترتبط القوة والكتلة والتسارع ببعض.", "الفاعل كامل هو [Newton's second law]، والفعل [tells]. وكلمة [how] تبدأ جملة صغيرة داخل الجملة: كيف ترتبط…"], ["When the same force pushes a heavier object, the object accelerates more slowly.", "لما نفس القوة تدفع جسمًا أثقل، الجسم يتسارع بشكل أبطأ.", "الجزء [When …] هو الوقت أو الشرط، والجملة الأساسية بعد الفاصلة: [the object accelerates]. اللي يدفع هو [the same force] مو الجسم."], ["This is why a small robot with the same motor can speed up faster than a large one.", "ولهذا السبب روبوت صغير بنفس الموتور يقدر يزيد سرعته أسرع من روبوت كبير.", "[This is why] = ولهذا السبب. وكلمة [one] تعني robot، نستخدمها عشان ما نكرر الكلمة."], ["To measure the acceleration, engineers often use a small sensor called an accelerometer.", "عشان يقيسون التسارع، المهندسون غالبًا يستخدمون سنسور صغير اسمه مقياس التسارع.", "[To measure] في أول الجملة = عشان نقيس. وكلمة [called] هنا مو \"اتصل\"، معناها \"اسمه\"."], ["The sensor measures acceleration by sensing the movement of a tiny mass inside it.", "السنسور يقيس التسارع عن طريق استشعار حركة كتلة صغيرة جدًا داخله.", "هذا قالب اليوم: [by sensing] = عن طريق الاستشعار. و[it] في الآخر ترجع على السنسور."]]);
+Daily.reading('#readB',[["Last night, I went to a small restaurant near my university with two friends.", "أمس بالليل، رحت مطعم صغير قريب من جامعتي مع اثنين من أصحابي.", "الوقت [Last night] في البداية، وبعده الجملة: [I went to …]. و[with two friends] في الآخر = مع مين."], ["The waiter gave us the menu and asked if we were ready to order.", "الجرسون عطانا المنيو وسألنا هل إحنا جاهزين نطلب.", "[asked if] = سأل هل. و[we were ready] جات بالماضي لأنه كلام منقول عن الجرسون."], ["I didn't know what to choose, so I asked him what he recommended.", "ما كنت أعرف وش أختار، فسألته وش ينصح فيه.", "[what to choose] = وش أختار. و[so] = فـ / عشان كذا. و[what he recommended] = وش اللي ينصح فيه."], ["He suggested the grilled chicken, and it was really good.", "اقترح الدجاج المشوي، وكان لذيذ مرة.", "كلمة [it] ترجع على الدجاج المشوي."], ["At the end, we asked for the bill and paid together.", "في الآخر، طلبنا الحساب ودفعنا مع بعض.", "[asked for] = طلب شي. لو حذفت [for] يصير المعنى \"سأل\"."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: قانون نيوتن الثاني','9 د'],
- ['s2','e','الإنجليزي: هندسي + يومي','10 د'],
+ ['s2','e','الإنجليزي: هندسي + يومي','15 د'],
  ['s3','ai1','AI: الفيديو والمونتاج','6 د'],
  ['s4','ai2','AI: أدوات الوكيل','7 د'],
  ['s5','sr','السيرة: عام الفيل والمولد','7 د'],

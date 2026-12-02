@@ -127,7 +127,7 @@
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: كيف توصف علاقة بين شيئين</h2>
   <p>أي قانون هندسي في النهاية علاقة: شي يزيد، فشي ثاني يزيد أو ينقص. بهذا القالب تقدر تشرح أي قانون بجملة وحدة. اضغط <b>استمع</b> ثم ردّد بصوت عالي <b>3 مرات</b>.</p>
   <div class="pat">When <u>___</u> increases, <u>___</u> increases / decreases.</div>
@@ -144,6 +144,9 @@
     <div class="box term"><b class="en">Cross-sectional area</b>مساحة المقطع: المساحة اللي تشوفها لو قصّيت القطعة بالعرض.<span class="en">Unit: mm² or m²</span><span class="en">A thicker rod has a larger cross-sectional area.</span></div>
   </div>
 
+  <h3>📖 نص للقراءة: الإجهاد والانفعال</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: مكالمة هاتفية</h2>
   <p>المكالمة أصعب من الكلام وجهًا لوجه، لأنك ما تشوف الشخص. الحل إنك تحفظ <b>أول جملة</b>: بعد التحية قل مباشرة ليش تتصل. هذا القالب يفتح لك أي مكالمة: موعد، طلبية، سكن، وظيفة.</p>
   <div class="pat">Hi, I'm calling about <u>___</u>.</div>
@@ -156,6 +159,9 @@
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: حجز موعد بالتلفون</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -669,9 +675,13 @@ Daily.drillList('#drill2',[
  ['آسف، الخط سيئ. ممكن تعيدها؟','Sorry, the line is bad. Could you say that again?']
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["When you pull a metal bar, it gets slightly longer.", "لما تسحب قضيب معدن، يصير أطول بشوي.", "كلمة [it] ترجع على القضيب. و[gets longer] = يصير أطول. و[slightly] = بشكل بسيط."], ["Stress is the force acting on each unit of area inside the material.", "الإجهاد هو القوة المؤثرة على كل وحدة مساحة داخل المادة.", "[acting on] وصف للقوة = القوة المؤثرة على. مو فعل جديد في الجملة."], ["Strain is the change in length divided by the original length, so it has no unit.", "الانفعال هو التغير في الطول مقسوم على الطول الأصلي، فهو ما له وحدة.", "[divided by] = مقسوم على. و[so] = لذلك. و[it] ترجع على الانفعال."], ["As the stress increases, the strain increases too, as long as the material stays elastic.", "كل ما زاد الإجهاد يزيد الانفعال بعد، طالما المادة باقية في المنطقة المرنة.", "قالب اليوم: [As X increases, Y increases] = كل ما زاد X زاد Y. و[as long as] = طالما."], ["If the load is removed, an elastic material returns to its original shape.", "إذا انشال الحمل، المادة المرنة ترجع لشكلها الأصلي.", "[is removed] مبني للمجهول = انشال. و[its] ترجع على المادة."]]);
+Daily.reading('#readB',[["This morning, I called the clinic to book an appointment.", "اليوم الصبح، اتصلت على العيادة عشان أحجز موعد.", "كلمة [book] هنا فعل = أحجز، مو كتاب. و[to book] = عشان أحجز."], ["A woman answered the phone and asked who was calling.", "ردّت موظفة على التلفون وسألت مين اللي يتصل.", "[who was calling] = مين اللي يتصل. ترتيبها مثل الجملة العادية لأنها سؤال منقول داخل جملة."], ["I told her my name and said that I wanted to see a doctor on Monday.", "قلت لها اسمي وقلت إني أبغى أشوف دكتور يوم الاثنين.", "[told her] = قلت لها (مع شخص). [said that] = قلت إن (بدون شخص بعدها)."], ["She put me on hold for a minute while she checked the schedule.", "خلتني أنتظر على الخط دقيقة وهي تشوف جدول المواعيد.", "[put me on hold] = خلتني أنتظر على الخط. و[while] = وهي / بينما."], ["Then she said, \"We have a free slot at ten o'clock. Does that work for you?\"", "بعدين قالت: \"عندنا موعد فاضي الساعة عشر. يناسبك؟\"", "[Does that work for you?] = يناسبك؟ مو \"يشتغل\". و[slot] = موعد فاضي."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: الإجهاد والانفعال','10 د'],
- ['s2','e','الإنجليزي: هندسي + مكالمة','10 د'],
+ ['s2','e','الإنجليزي: هندسي + مكالمة','15 د'],
  ['s3','ai1','AI: البرمجة بدون خلفية','6 د'],
  ['s4','ai2','AI: المهام المجدولة','8 د'],
  ['s5','sr','السيرة: اليتم','6 د'],

@@ -123,7 +123,7 @@
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: كم يحتاج وقت؟</h2>
   <p>لما تبغى تقول إن شي "يحتاج" أو "ياخذ" وقت أو جهد، الإنجليزي يبدأ الجملة بـ <b>It takes</b>. وتقدر تحط "مين" بعد takes: <span class="en">It takes <b>the robot</b> two seconds…</span>. اضغط <b>استمع</b> ثم ردّد الجملة بصوت عالي <b>3 مرات</b>.</p>
   <div class="pat">It takes <u>___</u> to <u>___</u>.</div>
@@ -139,6 +139,9 @@
     <div class="box term"><b class="en">Displacement</b>الإزاحة: التغير في الموقع من البداية للنهاية بخط مستقيم مع الاتجاه. تختلف عن <span class="en" style="display:inline;color:inherit">distance</span> (طول الطريق اللي مشيته كله).<span class="en">Unit: metre (m)</span><span class="en">The sensor measures the displacement of the piston.</span></div>
   </div>
 
+  <h3>📖 نص للقراءة: الموقع والسرعة والتسارع</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: تتعرف على أحد جديد</h2>
   <p>بعد "وش اسمك؟" و"من وين أنت؟" يجي السؤال اللي يفتح السوالف: <b>من متى وأنت…؟</b> وبالإنجليزي له قالب ثابت. والجواب دايمًا بواحدة من كلمتين: <b>for</b> مع المدة (<span class="en">for two years</span>)، أو <b>since</b> مع نقطة البداية (<span class="en">since last year</span>).</p>
   <div class="pat">How long have you been <u>___</u>ing?</div>
@@ -151,6 +154,9 @@
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: أول يوم في الترم</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -574,9 +580,13 @@ Daily.drillList('#drill2',[
  ['من متى وأنت تنتظر؟','How long have you been waiting?']
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["Position tells us where an object is, and velocity tells us how fast its position changes.", "الموقع يقول لنا وين الجسم، والسرعة المتجهة تقول لنا قد إيش موقعه يتغير بسرعة.", "كلمة [where] وكلمة [how fast] كل وحدة تبدأ جملة صغيرة. و[its] ترجع على الجسم."], ["Velocity has a direction, so a car moving north and a car moving south can have the same speed but different velocities.", "السرعة المتجهة لها اتجاه، فسيارة رايحة شمال وسيارة رايحة جنوب ممكن يكون لهم نفس السرعة بس سرعات متجهة مختلفة.", "[moving north] وصف للسيارة = الرايحة شمال. والفعل الأساسي [can have]. و[speed] بدون اتجاه، و[velocity] مع اتجاه."], ["Acceleration tells us how quickly the velocity changes.", "التسارع يقول لنا قد إيش السرعة تتغير بسرعة.", "نفس تركيب الجملة الأولى: [tells us how …] = يقول لنا كيف / قد إيش."], ["If a robot starts from rest and accelerates at 2 metres per second squared, it takes 3 seconds to reach 6 metres per second.", "إذا روبوت بدأ من السكون وتسارع بمقدار 2 متر لكل ثانية تربيع، ياخذ 3 ثواني عشان يوصل لسرعة 6 متر لكل ثانية.", "قالب اليوم: [it takes 3 seconds to reach] = ياخذ 3 ثواني عشان يوصل. و[from rest] = من السكون (واقف)."], ["Engineers use these three quantities to plan how machines and robots move.", "المهندسون يستخدمون هذي الكميات الثلاث عشان يخططون كيف تتحرك المكاين والروبوتات.", "[to plan] = عشان يخططون. و[how machines … move] جملة صغيرة: كيف تتحرك."]]);
+Daily.reading('#readB',[["On the first day of the semester, I sat next to a student I had never met before.", "في أول يوم في الترم، جلست جنب طالب عمري ما قابلته قبل.", "الجزء [I had never met before] يوصف الطالب بدون كلمة who: طالب ما قد قابلته."], ["I said, \"Hi, I'm new here. What's your name?\"", "قلت: \"هلا، أنا جديد هنا. وش اسمك؟\"", "[I'm] = I am. و[What's] = What is."], ["He told me his name was Adam and that he was studying electrical engineering.", "قال لي إن اسمه آدم وإنه يدرس هندسة كهربائية.", "بعد [told me] جات معلومتين: [his name was …] و[that he was studying …]، والثنتين كلام منقول."], ["We talked about our classes and found out that we had two subjects together.", "تكلمنا عن محاضراتنا وعرفنا إن عندنا مادتين مع بعض.", "[found out] = عرفنا / اكتشفنا، مو \"لقينا برا\"."], ["Before we left, we exchanged numbers so that we could study together.", "قبل ما نمشي، تبادلنا الأرقام عشان نقدر نذاكر مع بعض.", "[so that] = عشان. و[exchanged] = تبادلنا."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: الموقع والسرعة والتسارع','9 د'],
- ['s2','e','الإنجليزي: هندسي + يومي','10 د'],
+ ['s2','e','الإنجليزي: هندسي + يومي','15 د'],
  ['s3','ai1','AI: المعلم الشخصي','6 د'],
  ['s4','ai2','AI: الوكلاء المتعددين','7 د'],
  ['s5','sr','السيرة: بناء الكعبة والحجر الأسود','6 د'],

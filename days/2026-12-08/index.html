@@ -120,7 +120,7 @@
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: كيف توصف التوصيل</h2>
   <p>أي أحد يشرح دائرة لازم يقول: وش موصّل بإيش، وكيف. القالب ثابت، وأنت تبدّل القطعتين وتختار النهاية: <b>in series</b> (على التوالي) أو <b>in parallel</b> (على التوازي). اضغط <b>استمع</b> وردّد كل جملة <b>3 مرات</b>.</p>
   <div class="pat">The <u>___</u> is connected to the <u>___</u> in series / in parallel.</div>
@@ -137,6 +137,9 @@
   </div>
   <p style="margin-top:12px">💡 انتبه لحرف الجر: نقول <span class="en">the voltage <b>across</b> the resistor</span> (الجهد على طرفي المقاومة) و <span class="en">the current <b>through</b> the resistor</span> (التيار المار فيها).</p>
 
+  <h3>📖 نص للقراءة: قوانين كيرشوف</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: في المطار</h2>
   <p>في المطار أغلب أسئلتك تبدأ بنفس الكلمتين: <b>Where can I</b> (وين أقدر). تكمل بعدها بالفعل اللي تبغاه وخلاص. وإذا تبغاها ألطف، ابدأ بـ <span class="en">Excuse me</span>.</p>
   <div class="pat">Excuse me, where can I <u>___</u>?</div>
@@ -149,6 +152,9 @@
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: في المطار</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -637,9 +643,13 @@ Daily.drillList('#drill2',[
  ['وين أقدر أشتري شريحة جوال؟','Where can I buy a SIM card?']
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["Kirchhoff's current law says that the current flowing into a junction equals the current flowing out.", "قانون كيرشوف للتيار يقول إن التيار الداخل للعقدة يساوي التيار الطالع منها.", "[flowing into a junction] وصف للتيار = الداخل للعقدة. والفعل الأساسي هو [equals] = يساوي."], ["In other words, charge does not disappear at a junction.", "بمعنى ثاني، الشحنة ما تختفي عند العقدة.", "[In other words] = بمعنى ثاني. و[does not disappear] = ما تختفي."], ["His voltage law says that the voltages around any closed loop add up to zero.", "وقانونه للجهد يقول إن الجهود حول أي حلقة مغلقة مجموعها صفر.", "كلمة [His] ترجع على كيرشوف. و[add up to] = مجموعها يساوي."], ["When two resistors are connected in series, the same current flows through both of them.", "لما مقاومتين يكونون موصلين على التوالي، نفس التيار يمر في الاثنين.", "قالب اليوم: [are connected in series] = موصّلة على التوالي (مبني للمجهول). و[both of them] = الاثنين."], ["When they are connected in parallel, they have the same voltage across them.", "ولما يكونون موصلين على التوازي، يكون عليهم نفس الجهد.", "[in parallel] = على التوازي. و[across them] = على طرفيهم."]]);
+Daily.reading('#readB',[["When I arrived at the airport, I went straight to the check-in counter.", "لما وصلت المطار، رحت على طول لكاونتر الوزن والتسجيل.", "[went straight to] = رحت على طول إلى. و[check-in counter] = مكان تسجيل الرحلة والشنط."], ["The officer asked for my passport and asked whether I had any bags to check in.", "الموظفة طلبت جوازي وسألت هل عندي شنط بشحنها.", "[asked for] = طلب. [asked whether] = سأل هل. و[bags to check in] = شنط بتشحنها."], ["I put my suitcase on the scale, and she said it was two kilos over the limit.", "حطيت شنطتي على الميزان، وقالت إنها زايدة كيلوين عن الحد.", "كلمة [it] ترجع على الشنطة. و[over the limit] = زايد عن الحد المسموح."], ["I took a few things out and put them in my hand luggage.", "طلعت كم غرض وحطيتها في شنطة اليد.", "[took … out] = طلعت. الكلمة [out] جات بعد الأشياء، وهذا عادي في الإنجليزي. و[them] ترجع على الأغراض."], ["After security, I found my gate and waited until boarding started.", "بعد التفتيش، لقيت البوابة حقتي وانتظرت لين بدأ الصعود للطيارة.", "[until] = لين / حتى. و[boarding] = صعود الركاب للطيارة."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: قوانين كيرشوف','10 د'],
- ['s2','e','الإنجليزي: التوصيل + المطار','10 د'],
+ ['s2','e','الإنجليزي: التوصيل + المطار','15 د'],
  ['s3','ai1','AI: الصوت والموسيقى','6 د'],
  ['s4','ai2','AI: n8n و Make و Zapier','8 د'],
  ['s5','sr','السيرة: الزواج من خديجة','7 د'],

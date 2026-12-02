@@ -18,6 +18,27 @@ window.Daily = (function () {
     const el = $(sel); if (!el) return;
     el.innerHTML = arr.map(d => `<details><summary>${esc(d[0])}</summary><p class="en" style="font-size:19px;text-align:left;margin:8px 0 0">${esc(d[1])}</p></details>`).join('');
   }
+  // reading passage. arr: [[english sentence, arabic translation, optional structure note], ...]
+  // in the note, [word] is shown as an English bold word.
+  function reading(sel, arr) {
+    const el = $(sel); if (!el) return;
+    const note = t => esc(t).replace(/\[([^\]]+)\]/g, '<b class="en">$1</b>');
+    const all = arr.map(s => s[0]).join(' ');
+    el.classList.add('rd');
+    el.innerHTML = `<div class="say rdbar"><button data-all="0.85">🔊 اسمع النص</button><button data-all="0.6">ببطء</button></div>
+      <p class="en rdp">${arr.map((s, i) => `<span data-i="${i}">${esc(s[0])}</span>`).join(' ')}</p>
+      <p class="rdh">اقرأ النص بصوت عالي، وحاول تفهمه لحالك أول. اضغط على أي جملة تسمعها. بعدين افتح الترجمة وشوف هل فهمك صح.</p>
+      <details><summary>الترجمة كاملة</summary><p class="rdar">${arr.map(s => esc(s[1])).join(' ')}</p></details>
+      <details><summary>افهمه جملة جملة: الترجمة وتركيب الجملة</summary>${arr.map((s, i) => `<div class="rds"><div class="say"><button data-s="${i}" data-r="0.85">استمع</button><button data-s="${i}" data-r="0.6">ببطء</button></div><div class="en">${esc(s[0])}</div><div class="ar">${esc(s[1])}</div>${s[2] ? `<div class="rdn">🧩 ${note(s[2])}</div>` : ''}</div>`).join('')}</details>`;
+    const mark = i => el.querySelectorAll('.rdp span').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    el.addEventListener('click', e => {
+      const sp = e.target.closest('.rdp span');
+      if (sp) { mark(+sp.dataset.i); say(arr[sp.dataset.i][0], 0.85); return; }
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.all) { mark(-1); say(all, +b.dataset.all); }
+      else { mark(+b.dataset.s); say(arr[b.dataset.s][0], +b.dataset.r); }
+    });
+  }
   // buttons inside sel carry data-a="1" on the right answer
   function quiz(sel, fbSel, okText, noText) {
     const el = $(sel); if (!el) return;
@@ -80,5 +101,5 @@ window.Daily = (function () {
     }).catch(() => {});
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js', { scope: '../../' }).catch(() => {});
-  return { $, esc, say, sayList, drillList, quiz, init };
+  return { $, esc, say, sayList, drillList, reading, quiz, init };
 })();

@@ -131,7 +131,7 @@ float volts = raw * 5.0 / 1023;   // RIGHT: 5.0 makes the whole calculation floa
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: وش نستخدم عشان نحفظ وش؟</h2>
   <p>قالب اليوم تشرح فيه أي شي في البرمجة: أداة، ووش فايدتها. اضغط <b>استمع</b> ثم ردّد الجملة بصوت عالي <b>3 مرات</b>.</p>
   <div class="pat">We use <u>___</u> to store <u>___</u>.</div>
@@ -148,6 +148,9 @@ float volts = raw * 5.0 / 1023;   // RIGHT: 5.0 makes the whole calculation floa
     <div class="box term"><b class="en">Overflow</b>الطفحان: لما تحاول تحفظ قيمة أكبر من مدى النوع، فتلف القيمة وتطلع غلط.<span class="en">Verb: to overflow</span><span class="en">The counter overflows after eleven seconds.</span></div>
   </div>
 
+  <h3>📖 نص للقراءة: المتغيرات في البرمجة</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: كيف تسأل عن الطريق</h2>
   <p>ضعت في الجامعة أو في مول؟ سؤال واحد يكفيك. ابدأ دايمًا بـ <b>Excuse me</b> عشان تلفت انتباه الشخص بأدب، وبعدها القالب:</p>
   <div class="pat">How do I get to <u>___</u>?</div>
@@ -161,6 +164,9 @@ float volts = raw * 5.0 / 1023;   // RIGHT: 5.0 makes the whole calculation floa
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: أول يوم في مدينة جديدة</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -578,9 +584,13 @@ Daily.drillList('#drill2',[
  ['هل هو بعيد من هنا؟','Is it far from here?']
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["In programming, a variable is a name that stores a value in the computer's memory.", "في البرمجة، المتغير هو اسم يخزن قيمة في ذاكرة الكمبيوتر.", "كلمة [that] هنا = اللي، وترجع على [a name]: اسم اللي يخزن قيمة."], ["We use an integer to store whole numbers, such as the number of motor steps.", "نستخدم النوع integer عشان نخزن الأرقام الصحيحة، مثل عدد خطوات الموتور.", "قالب اليوم: [We use X to store Y] = نستخدم X عشان نخزن Y. و[such as] = مثل."], ["A float is used to store numbers with a decimal point, like a temperature of 25.5 degrees.", "النوع float يُستخدم لتخزين الأرقام اللي فيها فاصلة عشرية، مثل حرارة 25.5 درجة.", "[is used to store] مبني للمجهول: يُستخدم لتخزين. ما ذكر مين يستخدمه."], ["If you store a decimal number in an integer, the part after the point is lost.", "إذا خزّنت رقم عشري في integer، الجزء اللي بعد الفاصلة يضيع.", "[is lost] = يضيع (مبني للمجهول)، مو \"خسر\". و[the point] هنا = الفاصلة العشرية، مو \"النقطة\" بمعنى الفكرة."], ["Choosing the right data type saves memory and prevents strange errors.", "اختيار نوع البيانات الصحيح يوفر الذاكرة ويمنع أخطاء غريبة.", "الفاعل هنا فعل كامل: [Choosing the right data type] = اختيار النوع الصحيح، وبعده الفعلين [saves] و[prevents]."]]);
+Daily.reading('#readB',[["On my first day in a new city, I couldn't find the train station.", "في أول يوم لي في مدينة جديدة، ما قدرت ألقى محطة القطار.", "الجزء الأول [On my first day in a new city] كله وقت ومكان، والجملة الأساسية: [I couldn't find …]."], ["I stopped a man and said, \"Excuse me, could you tell me how to get to the station?\"", "وقّفت رجّال وقلت: \"لو سمحت، ممكن تقول لي كيف أوصل للمحطة؟\"", "[could you] أسلوب مؤدب للطلب. و[how to get to] = كيف أوصل إلى."], ["He told me to go straight for two blocks and then turn left at the traffic lights.", "قال لي أمشي سيدا مسافة بلوكين وبعدين ألف يسار عند الإشارة.", "[told me to go] = قال لي أروح. والفعل [turn] يرجع على نفس الأمر: وألف. و[block] = المسافة بين تقاطعين."], ["He also said that the station was opposite a big shopping mall.", "وقال كمان إن المحطة مقابل مول كبير.", "كلمة [opposite] هنا = مقابل، مو \"عكس\"."], ["I thanked him, followed his directions, and arrived in less than ten minutes.", "شكرته، ومشيت على وصفه، ووصلت في أقل من عشر دقايق.", "ثلاث أفعال لنفس الفاعل [I]: [thanked] و[followed] و[arrived]. و[directions] هنا = الوصف للطريق، مو \"الاتجاهات\" بس."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: المتغيرات والأنواع','10 د'],
- ['s2','e','الإنجليزي: هندسي + يومي','10 د'],
+ ['s2','e','الإنجليزي: هندسي + يومي','15 د'],
  ['s3','ai1','AI: التصميم والهوية','7 د'],
  ['s4','ai2','AI: MCP من الداخل','8 د'],
  ['s5','sr','السيرة: حليمة وشق الصدر','7 د'],

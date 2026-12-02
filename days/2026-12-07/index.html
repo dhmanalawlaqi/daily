@@ -150,7 +150,7 @@
 
 <!-- 2 ENGLISH -->
 <section class="stn e" id="s2">
-  <span class="tag">المحطة 2 · تدريب الإنجليزي · 10 دقائق</span>
+  <span class="tag">المحطة 2 · تدريب الإنجليزي · 15 دقيقة</span>
   <h2>أ) إنجليزي هندسي: وش يوريك هذا المسقط؟</h2>
   <p>هذا القالب بتستخدمه كل ما شرحت رسمة لزميل أو دكتور. تبدّل اسم المسقط، وتبدّل اللي يوضحه. اضغط <b>استمع</b> وردّد بصوت عالي <b>3 مرات</b>.</p>
   <div class="pat">The <u>___</u> view shows <u>___</u>.</div>
@@ -166,6 +166,9 @@
     <div class="box term"><b class="en">Scale</b>مقياس الرسم: النسبة بين الطول على الورقة والطول الحقيقي. <span class="num">1:2</span> يعني الرسمة نص الحجم الحقيقي، و <span class="num">2:1</span> يعني مكبّرة مرتين.<span class="en">Unit: none (a ratio)</span><span class="en">The drawing scale is one to two.</span></div>
   </div>
 
+  <h3>📖 نص للقراءة: المساقط الثلاثة</h3>
+  <div id="readA"></div>
+
   <h2 style="margin-top:34px">ب) إنجليزي الحياة اليومية: في المحل</h2>
   <p>أول جملة تقولها للبائع لما يسألك "تبي مساعدة؟". قالب واحد يمشي في محل ملابس، إلكترونيات، صيدلية، أو مكتبة:</p>
   <div class="pat">I'm looking for <u>___</u>.</div>
@@ -178,6 +181,9 @@
 
   <h3>تمرين التحويل: قلها بصوت عالي قبل ما تكشف</h3>
   <div id="drill2"></div>
+
+  <h3>📖 نص للقراءة: شراء جاكيت</h3>
+  <div id="readB"></div>
 </section>
 
 <!-- 3 AI A -->
@@ -653,9 +659,13 @@ Daily.drillList('#drill2',[
  ['أقدر أجرّبه؟ وبكم؟','Can I try it on? How much is it?']
 ]);
 
+/* reading passages */
+Daily.reading('#readA',[["An engineering drawing often shows an object from three different directions.", "الرسم الهندسي غالبًا يوري الجسم من ثلاث جهات مختلفة.", "الفاعل [An engineering drawing]، والفعل [shows]، و[often] بينهم = غالبًا."], ["The front view shows the height and the width of the object.", "المسقط الأمامي يوري الارتفاع والعرض حق الجسم.", "قالب اليوم: [The … view shows …] = المسقط … يوري …"], ["The top view, which is drawn above or below the front view, shows the width and the depth.", "المسقط العلوي، اللي ينرسم فوق المسقط الأمامي أو تحته، يوري العرض والعمق.", "الجزء بين الفاصلتين [which is drawn …] شرح إضافي عن المسقط العلوي. الجملة الأساسية: [The top view … shows the width and the depth]."], ["The side view shows the height and the depth.", "المسقط الجانبي يوري الارتفاع والعمق.", "نفس القالب. لاحظ إن كل مسقط يوري بُعدين بس من الأبعاد الثلاثة."], ["By looking at the three views together, you can imagine the real shape of the part.", "لما تطالع المساقط الثلاثة مع بعض، تقدر تتخيل الشكل الحقيقي للقطعة.", "[By looking] = من خلال النظر. وكلمة [part] هنا = قطعة، مو \"جزء\"."]]);
+Daily.reading('#readB',[["Yesterday I went to a shop to buy a new jacket for the winter.", "أمس رحت محل عشان أشتري جاكيت جديد للشتا.", "[to buy] = عشان أشتري. و[for the winter] = للشتا."], ["I found one that I liked, but it was too big for me.", "لقيت واحد عجبني، بس كان كبير عليّ زيادة.", "كلمة [one] = جاكيت. و[too big] = كبير أكثر من اللازم، مو \"كبير مرة\" بس."], ["I asked the shop assistant if they had it in a smaller size.", "سألت البياع هل عندهم منه مقاس أصغر.", "[if] هنا = هل. و[they] ترجع على المحل. و[it] ترجع على الجاكيت."], ["She checked and brought me a medium, which fitted perfectly.", "شافت وجابت لي مقاس medium، وجا مضبوط تمام.", "كلمة [which] ترجع على المقاس medium. و[fitted] = جاء على المقاس."], ["When I paid, she told me I could return it within fourteen days if I kept the receipt.", "لما دفعت، قالت لي إني أقدر أرجّعه خلال أربعطعش يوم إذا احتفظت بالفاتورة.", "[within] = خلال. و[kept the receipt] = احتفظت بالفاتورة. والشرط [if …] في الآخر."]]);
+
 const STN=[
  ['s1','l','درس الهندسة: المساقط الثلاثة','10 د'],
- ['s2','e','الإنجليزي: هندسي + يومي','10 د'],
+ ['s2','e','الإنجليزي: هندسي + يومي','15 د'],
  ['s3','ai1','AI: البحث العميق والملفات','6 د'],
  ['s4','ai2','AI: Skills','8 د'],
  ['s5','sr','السيرة: حلف الفضول','7 د'],
