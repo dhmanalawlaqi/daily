@@ -70,12 +70,30 @@ window.Daily = (function () {
     // remember this day's station names so tomorrow's page can say what was missed
     try { localStorage.setItem('daily-meta-' + o.date, JSON.stringify(S.map(s => [s[0], s[2]]))); } catch (e) {}
     yesterday(o.date);
+    dayNav(o.date);
     // streak: count consecutive days with at least one station done
     try {
       let n = 0; const d = new Date(o.date + 'T12:00:00');
       for (;;) { const k = 'daily-' + d.toISOString().slice(0, 10); const v = JSON.parse(localStorage.getItem(k) || '[]'); if (!v.some(Boolean)) break; n++; d.setDate(d.getDate() - 1); }
       const s = $('#streak'); if (s) s.textContent = Math.max(n, 0);
     } catch (e) {}
+  }
+  // previous / next day buttons after the last section; a future day is shown but locked until its date
+  function dayNav(date) {
+    const n = new Date(), today = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+    const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
+    fetch('../../days.json', { cache: 'no-store' }).then(r => r.json()).then(L => {
+      const all = L.map(x => x.date).sort();
+      const prev = all.filter(d => d < date).pop(), next = all.find(d => d > date);
+      const btn = (d, cls, label) => {
+        if (!d) return `<span class="dn ${cls} off"><small>${label}</small>ما فيه</span>`;
+        if (d > today) return `<span class="dn ${cls} off"><small>${label}</small>${esc(nice(d))}<em>يفتح في يومه 🔒</em></span>`;
+        return `<a class="dn ${cls}" href="../${esc(d)}/"><small>${label}</small>${esc(nice(d))}</a>`;
+      };
+      const nav = document.createElement('nav'); nav.className = 'daynav';
+      nav.innerHTML = btn(prev, 'prev', '→ اليوم السابق') + `<a class="dn mid" href="../../archive.html">الأرشيف</a>` + btn(next, 'next', 'اليوم التالي ←');
+      const end = $('#end'); if (end) end.after(nav); else document.body.append(nav);
+    }).catch(() => {});
   }
   // banner at the top: what was left unticked on the previous day
   function yesterday(date) {
