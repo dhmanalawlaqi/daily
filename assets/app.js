@@ -63,9 +63,16 @@ window.Daily = (function () {
       const n = st.filter(Boolean).length; const d = $('#doneN'); if (d) d.textContent = n + '/' + S.length;
       S.forEach((s, i) => { const el = document.getElementById(s[0]); if (el) el.classList.toggle('done', !!st[i]); });
       const end = $('#end'); if (end) end.classList.toggle('done', n === S.length);
+      const all = $('#markAll'); if (all) all.textContent = n === S.length ? '↺ إلغاء التعليم على الكل' : '✓ علّم على الكل';
     }
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (x) {} render(); };
     const chk = $('#check');
-    if (chk) chk.addEventListener('change', e => { st[+e.target.dataset.i] = e.target.checked; try { localStorage.setItem(key, JSON.stringify(st)); } catch (x) {} render(); });
+    if (chk) {
+      chk.addEventListener('change', e => { st[+e.target.dataset.i] = e.target.checked; save(); });
+      const b = document.createElement('button'); b.id = 'markAll'; b.type = 'button'; b.className = 'markall';
+      b.addEventListener('click', () => { const full = st.filter(Boolean).length === S.length; st = S.map(() => !full); save(); });
+      chk.after(b);
+    }
     render();
     // remember this day's station names so tomorrow's page can say what was missed
     try { localStorage.setItem('daily-meta-' + o.date, JSON.stringify(S.map(s => [s[0], s[2]]))); } catch (e) {}
