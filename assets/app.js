@@ -76,55 +76,87 @@ window.Daily = (function () {
     render();
     // remember this day's station names so tomorrow's page can say what was missed
     try { localStorage.setItem('daily-meta-' + o.date, JSON.stringify(S.map(s => [s[0], s[2]]))); } catch (e) {}
-    yesterday(o.date);
-    dayNav(o.date);
-    // streak: count consecutive days with at least one station done
+    afterDays(o.date, L => { yesterday(o.date, L); dayNav(o.date, L); streak(o.date, L); });
+  }
+  const todayStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+  const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
+  // days.json entries: {date, title, rest?}. rest = a catch-up day with no new content
+  function afterDays(date, fn) {
+    fetch('../../days.json', { cache: 'no-store' }).then(r => r.json()).then(L => { L.sort((a, b) => a.date.localeCompare(b.date)); fn(L); }).catch(() => {});
+  }
+  // streak: consecutive study days with at least one station done; catch-up days don't break it
+  function streak(date, L) {
+    const rest = new Set(L.filter(x => x.rest).map(x => x.date));
+    let n = 0; const d = new Date(date + 'T12:00:00');
     try {
-      let n = 0; const d = new Date(o.date + 'T12:00:00');
-      for (;;) { const k = 'daily-' + d.toISOString().slice(0, 10); const v = JSON.parse(localStorage.getItem(k) || '[]'); if (!v.some(Boolean)) break; n++; d.setDate(d.getDate() - 1); }
-      const s = $('#streak'); if (s) s.textContent = Math.max(n, 0);
+      for (let guard = 0; guard < 400; guard++) {
+        const k = d.toISOString().slice(0, 10);
+        if (!rest.has(k)) { const v = JSON.parse(localStorage.getItem('daily-' + k) || '[]'); if (!v.some(Boolean)) break; n++; }
+        d.setDate(d.getDate() - 1);
+      }
     } catch (e) {}
+    const s = $('#streak'); if (s) s.textContent = n;
   }
   // previous / next day buttons after the last section; a future day is shown but locked until its date
-  function dayNav(date) {
-    const n = new Date(), today = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
-    const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
-    fetch('../../days.json', { cache: 'no-store' }).then(r => r.json()).then(L => {
-      const all = L.map(x => x.date).sort();
-      const prev = all.filter(d => d < date).pop(), next = all.find(d => d > date);
-      const btn = (d, cls, label) => {
-        if (!d) return `<span class="dn ${cls} off"><small>${label}</small>ما فيه</span>`;
-        if (d > today) return `<span class="dn ${cls} off"><small>${label}</small>${esc(nice(d))}<em>يفتح في يومه 🔒</em></span>`;
-        return `<a class="dn ${cls}" href="../${esc(d)}/"><small>${label}</small>${esc(nice(d))}</a>`;
-      };
-      const nav = document.createElement('nav'); nav.className = 'daynav';
-      nav.innerHTML = btn(prev, 'prev', '→ اليوم السابق') + `<a class="dn mid" href="../../archive.html">الأرشيف</a>` + btn(next, 'next', 'اليوم التالي ←');
-      const end = $('#end'); if (end) end.after(nav); else document.body.append(nav);
-    }).catch(() => {});
+  function dayNav(date, L) {
+    const today = todayStr();
+    const all = L.map(x => x.date);
+    const prev = all.filter(d => d < date).pop(), next = all.find(d => d > date);
+    const btn = (d, cls, label) => {
+      if (!d) return `<span class="dn ${cls} off"><small>${label}</small>ما فيه</span>`;
+      if (d > today) return `<span class="dn ${cls} off"><small>${label}</small>${esc(nice(d))}<em>يفتح في يومه 🔒</em></span>`;
+      return `<a class="dn ${cls}" href="../${esc(d)}/"><small>${label}</small>${esc(nice(d))}</a>`;
+    };
+    const nav = document.createElement('nav'); nav.className = 'daynav';
+    nav.innerHTML = btn(prev, 'prev', '→ اليوم السابق') + `<a class="dn mid" href="../../archive.html">الأرشيف</a>` + btn(next, 'next', 'اليوم التالي ←');
+    const end = $('#end'); if (end) end.after(nav); else document.body.append(nav);
   }
-  // banner at the top: what was left unticked on the previous day
-  function yesterday(date) {
-    fetch('../../days.json', { cache: 'no-store' }).then(r => r.json()).then(L => {
-      const prev = L.map(x => x.date).filter(d => d < date).sort().pop();
-      if (!prev) return;
-      let st = [], meta = null;
-      try { st = JSON.parse(localStorage.getItem('daily-' + prev) || '[]'); meta = JSON.parse(localStorage.getItem('daily-meta-' + prev) || 'null'); } catch (e) {}
-      const link = `../${prev}/`;
-      const nice = new Date(prev + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
-      let cls = 'warn', html;
-      if (!meta) {
-        html = `<b>⚠️ ما فتحت درس أمس (${esc(nice)}) أبدًا.</b> فاتك يوم كامل، <a href="${link}">ارجع له الحين</a> وبعدها كمّل يومك.`;
-      } else {
-        const miss = meta.filter((m, i) => !st[i]);
-        if (!miss.length) { cls = 'good'; html = `<b>👏 خلصت كل شي أمس (${esc(nice)}).</b> كمّل على نفس المستوى.`; }
-        else html = `<b>⚠️ أمس (${esc(nice)}) ما علّمت على ${miss.length} من ${meta.length}:</b> ` +
-          miss.map(m => `<a href="${link}#${esc(m[0])}">${esc(m[1])}</a>`).join('، ') + '. ارجع واقرأها، وعلّم عليها لما تخلص.';
-      }
-      const box = document.createElement('div'); box.className = 'yday ' + cls; box.innerHTML = html;
-      const plan = $('#plan'); const sec = plan && plan.closest('section');
-      if (sec) sec.parentNode.insertBefore(box, sec); else document.body.prepend(box);
-    }).catch(() => {});
+  // progress of one study day from this browser: {meta, st, miss}
+  function progress(d) {
+    let st = [], meta = null;
+    try { st = JSON.parse(localStorage.getItem('daily-' + d) || '[]'); meta = JSON.parse(localStorage.getItem('daily-meta-' + d) || 'null'); } catch (e) {}
+    return { meta, st, miss: meta ? meta.filter((m, i) => !st[i]) : null };
+  }
+  // banner at the top: what was left unticked on the previous study day (catch-up days are skipped)
+  function yesterday(date, L) {
+    const prev = L.filter(x => !x.rest && x.date < date).map(x => x.date).pop();
+    if (!prev) return;
+    const y = new Date(date + 'T12:00:00'); y.setDate(y.getDate() - 1);
+    const word = prev === y.toISOString().slice(0, 10) ? 'أمس' : 'آخر يوم دراسة';
+    const { meta, miss } = progress(prev);
+    const link = `../${prev}/`;
+    let cls = 'warn', html;
+    if (!meta) html = `<b>⚠️ ما فتحت درس ${word} (${esc(nice(prev))}) أبدًا.</b> <a href="${link}">ارجع له الحين</a> وبعدها كمّل يومك.`;
+    else if (!miss.length) { cls = 'good'; html = `<b>👏 خلصت كل شي ${word} (${esc(nice(prev))}).</b> كمّل على نفس المستوى.`; }
+    else html = `<b>⚠️ ${word} (${esc(nice(prev))}) ما علّمت على ${miss.length} من ${meta.length}:</b> ` +
+      miss.map(m => `<a href="${link}#${esc(m[0])}">${esc(m[1])}</a>`).join('، ') + '. ارجع واقرأها، وعلّم عليها لما تخلص.';
+    const box = document.createElement('div'); box.className = 'yday ' + cls; box.innerHTML = html;
+    const plan = $('#plan'); const sec = plan && plan.closest('section');
+    if (sec) sec.parentNode.insertBefore(box, sec); else document.body.prepend(box);
+  }
+  // catch-up day page: list every earlier study day with what is still unticked
+  function catchup(date) {
+    afterDays(date, L => {
+      const days = L.filter(x => !x.rest && x.date < date);
+      const rows = days.map(x => ({ x, p: progress(x.date) })).reverse();
+      const todo = rows.filter(r => !r.p.meta || r.p.miss.length), done = rows.filter(r => r.p.meta && !r.p.miss.length);
+      const row = ({ x, p }) => {
+        const link = `../${esc(x.date)}/`;
+        let state, items = '';
+        if (!p.meta) state = '<span class="cu-s no">ما انفتح</span>';
+        else if (!p.miss.length) state = '<span class="cu-s ok">✓ خلصته</span>';
+        else { state = `<span class="cu-s part">باقي ${p.miss.length} من ${p.meta.length}</span>`; items = '<div class="cu-i">' + p.miss.map(m => `<a href="${link}#${esc(m[0])}">${esc(m[1])}</a>`).join('') + '</div>'; }
+        return `<div class="cu"><a class="cu-d" href="${link}"><b>${esc(nice(x.date))}</b><span>${esc(x.title)}</span></a>${state}${items}</div>`;
+      };
+      const box = $('#catchup'); if (!box) return;
+      box.innerHTML = (todo.length
+        ? `<p class="cu-sum">باقي عليك <b>${todo.length}</b> ${todo.length === 1 ? 'يوم' : 'أيام'}. ابدأ من الأقدم وانزل.</p>` + todo.slice().reverse().map(row).join('')
+        : '<p class="cu-sum good">👏 ما عليك أي تراكمات. كل الأيام اللي فاتت خلصتها. ارتاح، أو راجع أي درس تحبه من الأرشيف.</p>')
+        + (done.length ? `<details><summary>الأيام اللي خلصتها (${done.length})</summary>${done.map(row).join('')}</details>` : '');
+      const s = $('#streak'); if (s) streak(date, L);
+      dayNav(date, L);
+    });
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js', { scope: '../../' }).catch(() => {});
-  return { $, esc, say, sayList, drillList, reading, quiz, init };
+  return { $, esc, say, sayList, drillList, reading, quiz, init, catchup };
 })();
