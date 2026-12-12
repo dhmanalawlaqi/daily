@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a5cff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@500;700&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=6">
+<title>الأقسام · يومي الهندسي</title>
+<style>
+html{scroll-padding-top:76px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:8px 0 40px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:18px 20px;border-radius:14px;background:var(--soft);border-inline-start:8px solid var(--c);color:var(--ink);text-decoration:none;min-height:92px}
+.card:hover{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.card b{font:700 20px/1.35 "Readex Pro",sans-serif}
+.card span{color:var(--mute);font-size:15px;grid-column:1}
+.card em{font-style:normal;font-weight:700;font-size:14px;grid-column:2;grid-row:1/3;white-space:nowrap;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.card em.ok{background:color-mix(in srgb,var(--green) 18%,var(--bg))}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.bar>div{max-width:1180px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center}
+.bar a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.bar select{flex:1;max-width:420px;min-height:44px;font:700 16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--c);border-radius:10px;padding:6px 12px}
+.bar .cnt{font-size:14px;color:var(--mute);white-space:nowrap;margin-inline-start:auto}
+.intro{padding:22px 0 8px}
+.intro h1{margin-bottom:10px}.intro p{color:var(--mute)}
+.go{font:700 16px "IBM Plex Sans Arabic",sans-serif;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);cursor:pointer}
+.toc{margin:16px 0 0}
+.toc button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;width:100%;text-align:start;font:400 16px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule);padding:10px 4px;cursor:pointer}
+.toc button:hover{background:var(--soft)}
+.toc i{font-style:normal;color:var(--green);font-weight:700}
+.toc small{grid-column:2;color:var(--mute);font-size:14px}
+.item{padding-top:26px}
+.item-h{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;border-top:3px solid var(--c);padding-top:12px;margin-bottom:8px}
+.item-h b{font:700 16px "IBM Plex Sans Arabic",sans-serif}
+.item-h a{font-size:14px;color:var(--mute)}
+.item iframe{display:block;width:100%;border:0;height:700px;background:transparent}
+.item.wait iframe{background:var(--soft);border-radius:14px}
+.tick{display:block;width:100%;min-height:50px;margin:6px 0 0;font:700 16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:12px;cursor:pointer}
+.tick:hover{border-color:var(--green)}
+.tick.on{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.fin{border-top:3px solid var(--c);margin:34px 0 50px;padding-top:18px}
+.fin a{color:var(--ink);font-weight:600}
+@media(max-width:560px){.bar .home{font-size:0}.bar .home::before{content:"→";font-size:22px;padding:0 6px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap" style="padding-top:40px">جاري فتح الأقسام…</div></div>
+<script>
+// Every section: all released days of one station, oldest first, one under the other.
+// Each item is the real day page in a frame (days/DATE/?only=sN), so audio, videos, quizzes and simulations work.
+const SEC = [
+  ['s1', 'l', 'درس الهندسة', 'الكهرباء، الميكانيكا، البرمجة، المواد…'],
+  ['s2', 'e', 'الإنجليزي', 'هندسي + يومي، ونصوص القراءة'],
+  ['s3', 'ai1', 'AI: المستخدم الذكي', 'استخدامات الذكاء الاصطناعي في كل مجال'],
+  ['s4', 'ai2', 'AI: الأتمتة والوكلاء', 'من الأتمتة إلى بناء وكيل يشتغل لحاله'],
+  ['s5', 'sr', 'السيرة النبوية', 'ثم الخلفاء الراشدون، حلقة ورا حلقة'],
+  ['s6', 'dw', 'الدول الإسلامية', 'الأموية، ثم العباسية، ثم العثمانية'],
+  ['s7', 'st', 'حكاية من التاريخ', 'معارك وحضارات وعلماء'],
+  ['s8', 'k', 'كيف يشتغل؟', 'أشياء حولك من الداخل'],
+  ['s9', 'h', 'حدث في مثل هذا اليوم', 'حدث لكل تاريخ'],
+  ['s10', 'a', 'مقال اليوم', 'مقالات متنوعة']
+];
+const app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' });
+const now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+const load = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) || f; } catch (e) { return f; } };
+const isDone = (d, i) => !!load('daily-' + d, [])[i];
+const lessons = n => n === 1 ? 'درس واحد' : n === 2 ? 'درسين' : n <= 10 ? n + ' دروس' : n + ' درس';
+
+const get = f => fetch(f, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+Promise.all([get('days.json'), get('stations.json').catch(() => ({}))]).then(([L, T]) => {
+  const days = L.filter(x => x.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const idx = SEC.findIndex(s => s[0] === new URLSearchParams(location.search).get('s'));
+  idx < 0 ? home(days) : section(idx, days, T);
+}).catch(() => { app.innerHTML = '<div class="wrap" style="padding-top:40px"><p>تعذّر فتح الأقسام. تأكد من الاتصال وحدّث الصفحة.</p><p><a href="./">درس اليوم</a></p></div>'; });
+
+// catch-up days have no lessons, only the on-this-day station
+const daysOf = (i, days) => days.filter(x => !x.rest || i === 8);
+
+function home(days) {
+  app.innerHTML = `<div class="wrap"><header><div><h1>الأقسام</h1><div class="date">اختر قسمًا، وتلقى كل دروسه اللي نزلت ورا بعض من الأول</div>
+    <nav class="topnav"><a href="./">درس اليوم</a><a href="archive.html">الأرشيف</a></nav></div></header><div class="grid" id="grid"></div></div>`;
+  const draw = () => {
+    document.getElementById('grid').innerHTML = SEC.map((s, i) => {
+      const D = daysOf(i, days), left = D.filter(x => !x.rest && !isDone(x.date, i)).length;
+      return `<a class="card ${s[1]}" href="?s=${s[0]}"><b>${esc(s[2])}</b><span>${esc(s[3])}</span><em class="${left ? '' : 'ok'}">${left ? 'باقي ' + left + ' من ' + D.filter(x => !x.rest).length : '✓ خلصته'}</em></a>`;
+    }).join('');
+  };
+  draw(); addEventListener('pageshow', draw);
+}
+
+function section(i, days, T) {
+  const s = SEC[i], D = daysOf(i, days), next = SEC[(i + 1) % SEC.length];
+  const title = d => (T[d] && T[d].t[i]) || '';
+  document.title = s[2] + ' · يومي الهندسي';
+  app.className = s[1];
+  app.innerHTML = `<div class="bar"><div><a class="home" href="sections.html" aria-label="كل الأقسام">→ كل الأقسام</a>
+      <select id="pick" aria-label="غيّر القسم">${SEC.map((x, k) => `<option value="${x[0]}" ${k === i ? 'selected' : ''}>${esc(x[2])}</option>`).join('')}</select><span class="cnt" id="cnt"></span></div></div>
+    <div class="wrap"><div class="intro"><h1>${esc(s[2])}</h1><p>${lessons(D.length)} من الأقدم إلى الأحدث. انزل واقرأ بشكل متواصل، وعلّم على كل درس تخلصه.</p>
+      <button class="go" id="resume"></button>
+      <details class="toc"><summary>قائمة الدروس: روح لدرس محدد</summary><div id="toc"></div></details></div>
+    ${D.map((x, n) => `<article class="item wait" id="d${x.date}" data-d="${x.date}"><div class="item-h"><b>${n + 1}. ${esc(nice(x.date))}</b><a href="days/${x.date}/">افتح اليوم كامل</a></div>
+      <iframe title="${esc(title(x.date) || nice(x.date))}" allow="fullscreen" scrolling="no"></iframe>${x.rest ? '' : '<button class="tick" type="button"></button>'}</article>`).join('')}
+    <div class="fin"><h2>وصلت لآخر درس نزل</h2><p>الدرس الجاي ينضاف هنا لحاله في يومه.</p><p><a href="?s=${next[0]}">القسم اللي بعده: ${esc(next[2])} ←</a></p></div></div>`;
+
+  const items = [...app.querySelectorAll('.item')], study = D.filter(x => !x.rest);
+  const draw = () => {
+    const left = study.filter(x => !isDone(x.date, i));
+    document.getElementById('cnt').textContent = `${study.length - left.length}/${study.length}`;
+    const r = document.getElementById('resume'); r.hidden = !left.length || left.length === study.length;
+    if (left.length) { r.textContent = 'كمّل من أول درس ما خلصته ↓'; r.onclick = () => jump(left[0].date); }
+    document.getElementById('toc').innerHTML = D.map(x => `<button type="button" data-d="${x.date}"><i>${isDone(x.date, i) ? '✓' : ''}</i><span>${esc(title(x.date) || nice(x.date))}</span><small>${esc(nice(x.date))}</small></button>`).join('');
+    items.forEach(a => { const b = a.querySelector('.tick'); if (!b) return; const on = isDone(a.dataset.d, i); b.className = 'tick' + (on ? ' on' : ''); b.textContent = on ? '✓ خلصته' : 'علّم إني خلصته'; });
+  };
+
+  // ticks are the same ones as on the day page
+  function toggle(d) {
+    const st = load('daily-' + d, []); st[i] = !st[i];
+    for (let k = 0; k < 10; k++) st[k] = !!st[k];
+    try {
+      localStorage.setItem('daily-' + d, JSON.stringify(st));
+      if (!localStorage.getItem('daily-meta-' + d)) localStorage.setItem('daily-meta-' + d, JSON.stringify(SEC.map((x, k) => [x[0], (T[d] && T[d].n[k]) || x[2]])));
+    } catch (e) {}
+    draw();
+  }
+
+  // frames load when they get close, and take the height their content asks for
+  const start = a => { const f = a.querySelector('iframe'); if (!f.src) f.src = `days/${a.dataset.d}/?only=${s[0]}`; };
+  let pin = null;   // after a jump keep the target in place while frames above it grow
+  const align = () => { if (pin) scrollTo(0, pin.getBoundingClientRect().top + scrollY - 70); };
+  const anchors = CSS.supports('overflow-anchor', 'auto');
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || !e.data.dailyHeight) return;
+    const a = items.find(x => x.querySelector('iframe').contentWindow === e.source); if (!a) return;
+    const f = a.querySelector('iframe'), above = a.getBoundingClientRect().bottom < 0, old = f.offsetHeight;
+    f.style.height = e.data.dailyHeight + 'px'; a.classList.remove('wait');
+    if (pin) align(); else if (above && !anchors) scrollBy(0, f.offsetHeight - old);
+  });
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { pin = null; }, { passive: true, capture: true }));
+  function jump(d) { const a = document.getElementById('d' + d); start(a); pin = a; align(); }
+
+  const near = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { start(e.target); near.unobserve(e.target); } }), { rootMargin: '1500px 0px' });
+  const seen = new IntersectionObserver(E => E.forEach(e => { const w = e.target.querySelector('iframe').contentWindow; if (w && w.setPaused) w.setPaused(!e.isIntersecting); }), { rootMargin: '200px 0px' });
+  items.forEach(a => {
+    near.observe(a); seen.observe(a);
+    a.querySelector('iframe').addEventListener('load', ev => { const r = a.getBoundingClientRect(), w = ev.target.contentWindow; if (w.setPaused) w.setPaused(r.bottom < -200 || r.top > innerHeight + 200); });
+  });
+
+  app.addEventListener('click', e => {
+    const t = e.target.closest('.tick'); if (t) { toggle(t.closest('.item').dataset.d); return; }
+    const b = e.target.closest('#toc button'); if (b) jump(b.dataset.d);
+  });
+  document.getElementById('pick').addEventListener('change', e => { location.search = '?s=' + e.target.value; });
+  draw(); addEventListener('pageshow', draw);
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

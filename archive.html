@@ -8,7 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans
 main{max-width:760px;margin:0 auto;padding:28px max(5vw,16px)}h1{font-size:34px;margin:0 0 6px}
 a.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:14px 16px;margin:8px 0;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;border-inline-start:6px solid #0a5cff}
 a.day b{font-size:16px;white-space:nowrap}a.day span{color:var(--mute);font-size:15px}.soon{opacity:.5;pointer-events:none}</style>
-</head><body><main><h1>الأرشيف</h1><p style="color:var(--mute)">كل الأيام اللي مرت، ترجع لها وتراجع متى ما بغيت. <a href="./">درس اليوم ←</a></p><div id="list"></div></main>
+</head><body><main><h1>الأرشيف</h1><p style="color:var(--mute)">كل الأيام اللي مرت، ترجع لها وتراجع متى ما بغيت. <a href="./">درس اليوم ←</a> · <a href="sections.html">الأقسام العشرة ←</a></p><div id="list"></div></main>
 <script>
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

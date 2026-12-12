@@ -4,6 +4,35 @@ window.Daily = (function () {
   const $ = s => document.querySelector(s);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // section view: sections.html shows this page in a frame with ?only=s5 and only that station is visible
+  const ONLY = (/[?&]only=(s(?:10|[1-9]))(?:&|$)/.exec(location.search) || [])[1];
+  const EMBED = !!ONLY && window.parent !== window;
+  if (EMBED) embed();
+  else {
+    const tn = $('.topnav');
+    if (tn) tn.insertAdjacentHTML('afterbegin', '<a class="secs" href="../../sections.html">📚 الأقسام العشرة</a>');
+  }
+  function embed() {
+    document.documentElement.classList.add('embed');
+    const sec = document.getElementById(ONLY); if (sec) sec.classList.add('only');
+    if (ONLY !== 's1') document.querySelectorAll('#s1 video').forEach(v => { v.removeAttribute('src'); v.load(); });
+    // animations wait while the frame is off screen (the parent page sets paused)
+    const raf = window.requestAnimationFrame.bind(window); let held = [], paused = false;
+    window.requestAnimationFrame = f => { if (paused) { held.push(f); return 0; } return raf(f); };
+    window.setPaused = v => { paused = v; if (!v) { const h = held; held = []; h.forEach(f => raf(f)); } };
+    const post = () => parent.postMessage({ dailyHeight: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin);
+    new ResizeObserver(post).observe(document.body); post();
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const h = a.getAttribute('href');
+      if (h[0] === '#' && sec && h.length > 1 && sec.querySelector('[id="' + h.slice(1) + '"]')) return;
+      e.preventDefault();
+      if (h[0] === '#') parent.location.href = location.pathname + h;
+      else if (new URL(a.href).origin === location.origin) parent.location.href = a.href;
+      else window.open(a.href, '_blank', 'noopener');
+    });
+  }
+
   function say(t, rate) {
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = rate; speechSynthesis.speak(u); } catch (e) {}
   }
@@ -51,6 +80,7 @@ window.Daily = (function () {
   }
   // o = {date:'2026-12-02', lesson:1, total:74, stations:[[id, cls, name, minutes], ...]}
   function init(o) {
+    if (EMBED) return;
     const tr = $('#track');
     if (tr) tr.innerHTML = Array.from({ length: o.total || 74 }, (_, i) => `<i class="${i < o.lesson ? 'on' : ''}"></i>`).join('');
     const key = 'daily-' + o.date;
@@ -108,7 +138,7 @@ window.Daily = (function () {
       return `<a class="dn ${cls}" href="../${esc(d)}/"><small>${label}</small>${esc(nice(d))}</a>`;
     };
     const nav = document.createElement('nav'); nav.className = 'daynav';
-    nav.innerHTML = btn(prev, 'prev', '→ اليوم السابق') + `<a class="dn mid" href="../../archive.html">الأرشيف</a>` + btn(next, 'next', 'اليوم التالي ←');
+    nav.innerHTML = btn(prev, 'prev', '→ اليوم السابق') + `<span class="dn-mid"><a class="dn mid" href="../../sections.html">الأقسام</a><a class="dn mid" href="../../archive.html">الأرشيف</a></span>` + btn(next, 'next', 'اليوم التالي ←');
     const end = $('#end'); if (end) end.after(nav); else document.body.append(nav);
   }
   // progress of one study day from this browser: {meta, st, miss}
@@ -136,6 +166,7 @@ window.Daily = (function () {
   }
   // catch-up day page: list every earlier study day with what is still unticked
   function catchup(date) {
+    if (EMBED) return;
     afterDays(date, L => {
       const days = L.filter(x => !x.rest && x.date < date);
       const rows = days.map(x => ({ x, p: progress(x.date) })).reverse();

@@ -36,8 +36,15 @@ header{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-i
 .yday.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg));border-inline-start:6px solid var(--red)}
 .yday.good{background:color-mix(in srgb,var(--green) 12%,var(--bg));border-inline-start:6px solid var(--green)}
 .yday a{color:var(--ink);font-weight:600}
-.topnav{display:flex;gap:14px;font-size:15px;margin-top:6px}
-.topnav a{color:var(--mute)}.ai2{--c:#d6247f}.sr{--c:var(--green)}.dw{--c:#9a6a2f}.st{--c:#ff7a00}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;font-size:15px;margin-top:10px}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:600;background:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;min-height:42px;display:inline-flex;align-items:center}
+.topnav a:hover{border-color:var(--blue)}
+.topnav a.secs{background:var(--blue);border-color:var(--blue);color:#fff}
+.embed header,.embed footer,.embed .yday,.embed .daynav,.embed .wrap>section,.embed .stn:not(.only){display:none!important}
+.embed .wrap{padding:0;max-width:none}
+.embed .stn{padding:4px 0 14px;margin:0;border:0}
+.embed .stn::before{display:none}
+.ai2{--c:#d6247f}.sr{--c:var(--green)}.dw{--c:#9a6a2f}.st{--c:#ff7a00}
 .ep{max-width:880px}
 .ep h3{color:var(--ink)}
 .tw{overflow-x:auto;margin:12px 0 16px}
@@ -98,9 +105,11 @@ summary{cursor:pointer;font-weight:600}
 .daynav .dn em{font-style:normal;font-size:12px;color:var(--mute)}
 .daynav a.dn:hover{border-color:var(--blue)}
 .daynav .next{text-align:left}
+.daynav .dn-mid{display:grid;gap:8px}
+.daynav .dn-mid .dn{min-height:44px;padding:6px 18px}
 .daynav .mid{align-items:center;font-size:14px}
 .daynav .off{opacity:.55}
-@media(max-width:560px){.daynav{grid-template-columns:1fr 1fr}.daynav .mid{grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.daynav{grid-template-columns:1fr 1fr}.daynav .dn-mid{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr}}
 .rd{margin:10px 0 6px}
 .rdbar{grid-row:auto;margin-bottom:10px}
 .rdp{font:500 clamp(20px,2.4vw,23px)/1.85 Figtree,system-ui,sans-serif;text-align:left;background:var(--soft);border-inline-start:6px solid var(--red);border-radius:10px;padding:16px 20px;margin:0}
