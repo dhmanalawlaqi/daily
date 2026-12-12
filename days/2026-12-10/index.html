@@ -115,7 +115,7 @@ if (temp &gt; 80 || emergencyPressed) {
 if (mode == 1) {  // RIGHT: asks whether mode equals 1</div>
       <p>السطر الأول ما يسأل: يحط <span class="num">1</span> في المتغير، وبما إن أي رقم غير الصفر يعتبر "صح" في لغة C، البلوك يتنفذ <b>دايمًا</b>. والكود يشتغل بدون رسالة خطأ، وهذا اللي يخليها غلطة مزعجة.</p>
       <p><b>وغلطة ثانية:</b> فاصلة منقوطة بعد القوس: <span class="en">if (temp &gt; 30);</span>. الفاصلة تنهي الـ <span class="en">if</span> على "ولا شي"، والبلوك اللي بعدها يتنفذ في كل الأحوال.</p>
-      <p><b>وثالثة:</b> مقارنة <span class="en">float</span> بـ <span class="en">==</span>. القراءة <span class="num">36.5</span> ممكن تكون مخزنة <span class="num">36.4999</span>، فما تساوي أبدًا. مع الكسور استخدم <span class="en">&gt;</span> و <span class="en">&lt;</span>.</p>
+      <p><b>وثالثة:</b> مقارنة <span class="en">float</span> بـ <span class="en">==</span>. القراءة <span class="num">36.6</span> تنخزن فعليًّا <span class="num">36.599998</span>، فالمقارنة ممكن تطلع غلط وأنت تحسبها صح. مع الكسور استخدم <span class="en">&gt;</span> و <span class="en">&lt;</span>.</p>
     </div>
     <aside>
       <div class="box">
