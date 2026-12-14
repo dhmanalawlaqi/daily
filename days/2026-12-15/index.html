@@ -258,7 +258,7 @@ A robot for the 2nd-year competition. I am a student:
 explain every change you make in simple words.
 
 ## Where things are
-- firmware/   Arduino code (main file: robot.ino)
+- robot/      Arduino code (main file: robot.ino)
 - docs/       wiring diagram and parts list
 
 ## Rules
@@ -267,7 +267,8 @@ explain every change you make in simple words.
 - Keep loop() free of delay(): it breaks sensor timing.
 
 ## How to check your work
-Compile with: arduino-cli compile --fqbn arduino:avr:uno
+Compile with:
+arduino-cli compile --warnings all --fqbn arduino:avr:uno robot
 The work is done only when it compiles with no warnings.</div>
   <p>لاحظ أربع أشياء في هذا الملف:</p>
   <p>1. <b>الهدف والجمهور أول شي:</b> "أنا طالب، اشرح كل تغيير" تغيّر أسلوب الوكيل كله بسطر واحد.<br>
@@ -315,7 +316,7 @@ The work is done only when it compiles with no warnings.</div>
   <blockquote><b>أحدٌ… أحد</b></blockquote>
   <p>وكانوا يربطون في عنقه حبلًا ويعطونه للصبيان يطوفون به في شعاب مكة وهو يرددها. رجل ما يملك حتى نفسه، وعجزت مكة كلها تاخذ منه كلمة.</p>
   <p>ومرّ به <b>أبو بكر الصديق</b> رضي الله عنه وهو يُعذَّب، فقال لأمية: ألا تتقي الله في هذا المسكين؟ فاشتراه منه وأعتقه. وكان عمر رضي الله عنه يقول بعدها، كما في صحيح البخاري: <b>"أبو بكر سيّدنا، وأعتق سيّدنا"</b>، يقصد بلالًا.</p>
-  <h3>2) آل ياسر: أول دم في الإسلام</h3>
+  <h3>2) آل ياسر: أول شهيدة في الإسلام</h3>
   <p><b>ياسر</b> رجل من اليمن جاء مكة وحالف بني مخزوم، وتزوج جارية لهم اسمها <b>سُميّة</b>، وولدت له <b>عمّارًا</b>. أسلم الثلاثة، وهم بلا قبيلة تحميهم، فكان بنو مخزوم وعلى رأسهم <b>أبو جهل</b> يخرجون بهم في حر الظهيرة ويعذبونهم في الرمضاء.</p>
   <p>ومرّ بهم النبي ﷺ وهم يُعذَّبون، وما كان في يده وقتها إنه يخلّصهم، فقال لهم الكلمة اللي بقيت:</p>
   <blockquote><b>"صبرًا آل ياسر، فإن موعدكم الجنة"</b> (رواه الحاكم وغيره، وصححه الألباني)</blockquote>
@@ -532,7 +533,7 @@ The work is done only when it compiles with no warnings.</div>
     </div>
     <div class="box">
       <h3 style="margin-top:0">الرابط بتخصصك</h3>
-      <p>المنحنى الأسّي بيطلع لك في كل مادة تقريبًا: شحن وتفريغ <b>المكثف</b> (الدرس 27 ودائرة RC)، تبريد قطعة ساخنة، خمود <b>الاهتزاز</b>، وكسب المكبرات اللي ينحسب بالديسيبل. كلها "معدل التغير يتناسب مع الكمية نفسها"، وهذي أبسط معادلة تفاضلية وأهمها.</p>
+      <p>المنحنى الأسّي بيطلع لك في كل مادة تقريبًا: شحن وتفريغ <b>المكثف</b> (الدرس 27 ودائرة RC)، تبريد قطعة ساخنة، وتناقص سعة <b>الاهتزاز</b> لين يوقف. كلها "معدل التغير يتناسب مع الكمية نفسها"، وهذي أبسط معادلة تفاضلية وأهمها.</p>
       <p>وعلى مستوى ثاني: مهارتك نفسها تنمو مركّبًا. اللي يتحسن <span class="num">1%</span> بس كل أسبوع، يتضاعف مستواه في حوالي <span class="num">70</span> أسبوعًا. محطة صغيرة كل يوم، وتطلع بعد سنة ونص شخص ثاني.</p>
     </div>
   </div>
@@ -583,7 +584,7 @@ function dDraw(){
   $('#dreq').textContent='R = '+(r1+r2)+' kΩ';
   let w='';
   if(vout>5)w='⚠️ أعلى من 5 فولت: لا توصلها برجل Arduino';
-  else if(vout>3.3)w='مناسب لـ Arduino Uno، وأعلى من حد متحكمات 3.3 فولت';
+  else if(vout>3.4)w='مناسب لـ Arduino Uno، وأعلى من حد متحكمات 3.3 فولت';
   else w='آمن لمتحكمات 3.3 فولت و 5 فولت';
   $('#dwarn').textContent=w;
 }
